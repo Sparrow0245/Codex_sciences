@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM SQL : Maîtriser les Jointures (Niveau Lycée / NSI)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-base shadow-sm">JOIN</div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Les Jointures en SQL</h1>
+                    <p class="text-xs text-slate-500">Parcours progressif • Niveau Lycée (Découverte / SES)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="ressources_activit_s_de_cours" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-slate-200 transition-colors">← Accueil</a>
+                <span id="header-score-pill" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Score : 0</span>
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">20 questions</span>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+        <section id="start-screen" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mb-5">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Maîtriser les Jointures SQL</h2>
+                <p class="text-slate-600 max-w-xl mx-auto mb-8 leading-relaxed text-sm sm:text-base">Un entraînement progressif en <strong>20 questions</strong> réparties en <strong>4 paliers de difficulté croissante</strong>, avec correction immédiate et explications détaillées.</p>
+            </div>
+            <div class="max-w-2xl mx-auto mb-8">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 text-center mb-3">Choisissez votre mode de correction</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+                    <button type="button" id="mode-immediate-btn" data-mode="immediate" class="mode-option text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition-all cursor-pointer flex items-start gap-3 shadow-sm">
+                        <span class="w-5 h-5 rounded-full border-2 border-indigo-600 flex items-center justify-center mt-0.5 shrink-0 bg-white"><span class="mode-dot w-2.5 h-2.5 rounded-full bg-indigo-600"></span></span>
+                        <div><div class="text-sm font-bold text-indigo-950">Feedback immédiat</div><p class="text-xs text-slate-600 mt-0.5">Correction et explication après chaque question.</p></div>
+                    </button>
+                    <button type="button" id="mode-end-btn" data-mode="end" class="mode-option text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 transition-all cursor-pointer flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center mt-0.5 shrink-0 bg-white"><span class="mode-dot w-2.5 h-2.5 rounded-full bg-transparent"></span></span>
+                        <div><div class="text-sm font-bold text-slate-900">Feedback à la fin</div><p class="text-xs text-slate-600 mt-0.5">Mode examen : score et corrigé à la fin.</p></div>
+                    </button>
+                </div>
+            </div>
+            <div class="text-center">
+                <button id="start-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-all cursor-pointer">Commencer le QCM (20 questions)</button>
+            </div>
+        </section>
+        <section id="quiz-screen" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-medium mb-2.5">
+                    <span id="question-counter" class="font-bold text-slate-800">Question 1 / 20</span>
+                    <span id="level-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Palier 1</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden"><div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div></div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-5"></h2>
+                <div id="code-container" class="hidden mb-6"><div class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden"><pre class="p-4 text-xs sm:text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed"><code id="question-code"></code></pre></div></div>
+                <div id="options-container" class="space-y-3" role="radiogroup"></div>
+                <div id="validation-msg" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm"><span id="validation-msg-text">Sélectionnez d'abord une proposition.</span></div>
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-sm leading-relaxed"><div class="font-bold text-base mb-1.5" id="feedback-title"></div><p id="feedback-explanation" class="text-slate-700"></p></div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <button id="prev-btn" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm cursor-pointer">← Précédent</button>
+                <div class="flex items-center gap-3">
+                    <button id="validate-btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm cursor-pointer">Valider ma réponse</button>
+                    <button id="next-btn" class="hidden px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm cursor-pointer">Question suivante →</button>
+                </div>
+            </div>
+        </section>
+        <section id="results-screen" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm text-center">
+                <div class="flex items-baseline justify-center gap-2 my-2"><span id="final-score" class="text-5xl sm:text-6xl font-extrabold text-slate-900">0</span><span class="text-2xl font-bold text-slate-400">/ 20</span></div>
+                <p id="final-percentage" class="text-lg font-semibold text-indigo-600 mb-5">0 % de réussite</p>
+                <div id="appreciation-box" class="max-w-xl mx-auto p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm mb-8"></div>
+                <div id="level-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-8"></div>
+                <button id="restart-btn" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl cursor-pointer">Recommencer le QCM</button>
+            </div>
+            <div id="review-section" class="space-y-4"><h3 class="text-xl font-bold text-slate-900">Corrigé détaillé</h3><div id="review-list" class="space-y-4"></div></div>
+        </section>
+    </main>
+    <footer class="border-t border-slate-200 bg-white mt-12"><div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-500">Entraînement SQL : Jointures — Niveau Lycée</div></footer>
+    <script>
+        const levelsConfig = {
+            1: { label: "Palier 1 • Découverte", shortTitle: "Palier 1", badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200", barColor: "bg-emerald-500" },
+            2: { label: "Palier 2 • Filtres", shortTitle: "Palier 2", badgeClass: "bg-sky-50 text-sky-700 border-sky-200", barColor: "bg-sky-500" },
+            3: { label: "Palier 3 • LEFT JOIN", shortTitle: "Palier 3", badgeClass: "bg-amber-50 text-amber-700 border-amber-200", barColor: "bg-amber-500" },
+            4: { label: "Palier 4 • Synthèse", shortTitle: "Palier 4", badgeClass: "bg-rose-50 text-rose-700 border-rose-200", barColor: "bg-rose-500" }
+        };
+        const quizData = [
+            { id: 1, level: 1, question: "À quoi sert une jointure en SQL ?", code: null, options: ["À relier deux tables entre elles pour afficher des informations qui viennent des deux", "À effacer toutes les lignes en double dans une table", "À trier une table du plus petit au plus grand nombre", "À créer une nouvelle base de données vide"], correctIndex: 0, explanation: "Une jointure permet de mettre en relation deux tables afin de croiser leurs informations." },
+            { id: 2, level: 1, question: "Quelle requête affiche le nom de chaque élève et le nom de sa classe ?", code: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)", options: ["SELECT Eleves.nom, Classes.nom_classe FROM Eleves INNER JOIN Classes ON Eleves.id_classe = Classes.id_classe;", "SELECT Eleves.nom, Classes.nom_classe FROM Eleves INNER JOIN Classes WHERE Eleves.id_eleve = Classes.id_classe;", "SELECT Eleves.nom, Classes.nom_classe JOIN Eleves AND Classes ON id_classe;", "SELECT Eleves.nom, Classes.nom_classe FROM Eleves LINK Classes WITH Eleves.id_classe = Classes.id_classe;"], correctIndex: 0, explanation: "On utilise INNER JOIN ... ON en reliant Eleves.id_classe à Classes.id_classe." },
+            { id: 3, level: 1, question: "Si la table Eleves a 10 lignes et la table Classes a 3 lignes, que se passe-t-il si on oublie la condition ON ?", code: "SELECT Eleves.nom, Classes.nom_classe FROM Eleves, Classes;", options: ["On obtient trop de lignes (10 × 3 = 30 combinaisons)", "On obtient exactement 10 lignes", "On obtient exactement 3 lignes", "La base de données efface la table Classes"], correctIndex: 0, explanation: "Sans condition ON, SQL associe chaque élève à chaque classe (produit cartésien)." },
+            { id: 4, level: 1, question: "À quoi sert d'écrire 'e' et 'c' après les noms des tables ?", code: "SELECT e.nom, c.nom_classe FROM Eleves e INNER JOIN Classes c ON e.id_classe = c.id_classe;", options: ["À donner un surnom court (alias) aux tables", "À supprimer la colonne nom_classe", "À trier par ordre alphabétique", "À transformer les nombres en texte"], correctIndex: 0, explanation: "Les alias servent de raccourcis d'écriture." },
+            { id: 5, level: 1, question: "Pourquoi faut-il parfois écrire 'Eleves.id' plutôt que 'id' ?", code: "Eleves(id, nom, id_classe)\nClasses(id, nom_classe)", options: ["Parce que les deux tables ont une colonne nommée 'id'", "Parce que le mot 'id' est interdit", "Parce qu'on ne peut pas afficher un identifiant", "Parce qu'il faut une majuscule"], correctIndex: 0, explanation: "Pour éviter l'ambiguïté entre les deux colonnes 'id'." },
+            { id: 6, level: 2, question: "Quelle requête affiche les élèves de 'Terminale A' ?", code: null, options: ["SELECT e.nom FROM Eleves e INNER JOIN Classes c ON e.id_classe = c.id_classe WHERE c.nom_classe = 'Terminale A';", "SELECT e.nom FROM Eleves e INNER JOIN Classes c WHERE c.nom_classe = 'Terminale A';", "SELECT e.nom FROM Eleves e WHERE e.id_classe = 'Terminale A';", "SELECT e.nom FROM Eleves e INNER JOIN Classes c ON c.nom_classe = 'Terminale A';"], correctIndex: 0, explanation: "On joint avec ON puis on filtre avec WHERE." },
+            { id: 7, level: 2, question: "Un élève sans classe (NULL) est-il affiché avec un INNER JOIN ?", code: null, options: ["Non, INNER JOIN n'affiche que les correspondances", "Oui, dans la première classe", "Oui, avec 'Inconnu'", "Cela fait planter la base"], correctIndex: 0, explanation: "INNER JOIN ne garde que les correspondances trouvées." },
+            { id: 8, level: 2, question: "Comment relier Clients et Livres via la table Emprunts ?", code: null, options: ["Faire deux jointures : Clients avec Emprunts, puis Emprunts avec Livres", "Sauter Emprunts", "Écrire deux SELECT", "Supprimer Emprunts"], correctIndex: 0, explanation: "Emprunts sert de pont entre Clients et Livres." },
+            { id: 9, level: 2, question: "Quel mot-clé supprime les doublons ?", code: null, options: ["DISTINCT", "UNIQUE_ONLY", "NO_REPEAT", "LIMIT"], correctIndex: 0, explanation: "DISTINCT supprime les doublons dans SELECT." },
+            { id: 10, level: 2, question: "Quelle clause trie par ordre alphabétique du nom d'élève ?", code: null, options: ["ORDER BY e.nom ASC", "GROUP BY e.nom", "FILTER BY e.nom", "JOIN BY e.nom"], correctIndex: 0, explanation: "ORDER BY e.nom ASC trie par ordre croissant." },
+            { id: 11, level: 3, question: "Quel est l'avantage de LEFT JOIN ?", code: null, options: ["Garder tous les élèves (table de gauche), même sans classe", "Supprimer les élèves qui ont une classe", "Afficher uniquement les classes vides", "Exécuter plus vite"], correctIndex: 0, explanation: "LEFT JOIN conserve toutes les lignes de la table de gauche." },
+            { id: 12, level: 3, question: "Avec LEFT JOIN (Eleves à gauche), que vaut nom_classe pour un élève sans classe ?", code: null, options: ["NULL", "L'élève n'apparaît pas", "Le nom vaut NULL", "Erreur"], correctIndex: 0, explanation: "Les colonnes sans correspondance à droite valent NULL." },
+            { id: 13, level: 3, question: "Comment repérer les élèves sans classe après un LEFT JOIN ?", code: null, options: ["c.id_classe IS NULL", "c.id_classe = 0", "c.id_classe = ''", "e.nom IS NULL"], correctIndex: 0, explanation: "On teste l'absence de valeur avec IS NULL." },
+            { id: 14, level: 3, question: "Différence principale entre INNER JOIN et LEFT JOIN ?", code: null, options: ["LEFT JOIN garde les lignes sans correspondance à gauche", "INNER JOIN pour les nombres uniquement", "LEFT JOIN efface la table de droite", "Aucune différence"], correctIndex: 0, explanation: "INNER JOIN est strict ; LEFT JOIN conserve la table de gauche." },
+            { id: 15, level: 3, question: "Que fait WHERE e.nom = 'Léa' après un LEFT JOIN de Classes vers Eleves ?", code: null, options: ["Ne garde que la classe de Léa", "Affiche les classes vides d'abord", "Duplique les classes", "Renomme les élèves"], correctIndex: 0, explanation: "WHERE filtre le résultat final." },
+            { id: 16, level: 4, question: "Comment afficher tous les clients, même sans commande ?", code: null, options: ["SELECT cl.nom, co.id_commande FROM Clients cl LEFT JOIN Commandes co ON cl.id_client = co.id_client;", "INNER JOIN", "WHERE co.id_commande > 0", "SELECT * FROM Commandes;"], correctIndex: 0, explanation: "On place Clients à gauche avec LEFT JOIN." },
+            { id: 17, level: 4, question: "Pour afficher uniquement les clients ayant au moins une commande ?", code: null, options: ["INNER JOIN", "LEFT JOIN ... IS NULL", "Aucun lien", "ORDER BY DESC"], correctIndex: 0, explanation: "INNER JOIN ne garde que les correspondances." },
+            { id: 18, level: 4, question: "Condition correcte entre Eleves et Classes ?", code: null, options: ["ON Eleves.id_classe = Classes.id_classe", "ON Eleves.id_eleve = Classes.nom_classe", "ON Eleves.nom = Classes.id_classe", "ON Eleves.id_eleve = Eleves.id_classe"], correctIndex: 0, explanation: "On relie clé étrangère et clé primaire." },
+            { id: 19, level: 4, question: "Léa(10), Tom(10), Zoé(NULL) avec Classes 10 et 20. Combien de lignes en INNER JOIN ?", code: null, options: ["2 lignes", "3 lignes", "1 ligne", "6 lignes"], correctIndex: 0, explanation: "Léa et Tom seulement." },
+            { id: 20, level: 4, question: "Mêmes tables, combien de lignes en LEFT JOIN ?", code: null, options: ["3 lignes", "2 lignes", "1 ligne", "5 lignes"], correctIndex: 0, explanation: "Léa, Tom et Zoé (NULL)." }
+        ];
+        let feedbackMode = 'immediate', activeQuestions = [], currentIndex = 0, selectedOption = null, userAnswers = [], validatedState = [];
+        const startScreen = document.getElementById('start-screen'), quizScreen = document.getElementById('quiz-screen'), resultsScreen = document.getElementById('results-screen'), headerScorePill = document.getElementById('header-score-pill');
+        const modeImmediateBtn = document.getElementById('mode-immediate-btn'), modeEndBtn = document.getElementById('mode-end-btn');
+        function setFeedbackMode(mode) { feedbackMode = mode; [modeImmediateBtn, modeEndBtn].forEach(b => { const s = b.dataset.mode === mode; b.className = s ? 'mode-option text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition-all cursor-pointer flex items-start gap-3 shadow-sm' : 'mode-option text-left p-4 rounded-xl border-2 border-slate-200 bg-white transition-all cursor-pointer flex items-start gap-3'; }); }
+        function escapeHTML(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
+        function shuffleArray(a) { const c = a.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+        function startQuiz() { activeQuestions = quizData.map(q => { const s = shuffleArray(q.options.map((t, i) => ({ t, ok: i === q.correctIndex }))); return { ...q, options: s.map(x => x.t), correctIndex: s.findIndex(x => x.ok) }; }); currentIndex = 0; selectedOption = null; userAnswers = new Array(activeQuestions.length).fill(null); validatedState = new Array(activeQuestions.length).fill(false); startScreen.classList.add('hidden'); resultsScreen.classList.add('hidden'); quizScreen.classList.remove('hidden'); headerScorePill.classList.toggle('hidden', feedbackMode !== 'immediate'); renderQuestion(); }
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex], lvl = levelsConfig[q.level], isVal = feedbackMode === 'immediate' && validatedState[currentIndex];
+            selectedOption = userAnswers[currentIndex];
+            document.getElementById('question-counter').textContent = `Question ${currentIndex + 1} / 20`;
+            document.getElementById('level-badge').textContent = lvl.label;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 20) * 100}%`;
+            document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.question}`;
+            const cc = document.getElementById('code-container'); if (q.code) { cc.classList.remove('hidden'); document.getElementById('question-code').textContent = q.code; } else cc.classList.add('hidden');
+            const oc = document.getElementById('options-container'); oc.innerHTML = '';
+            q.options.forEach((txt, i) => {
+                const btn = document.createElement('button'); btn.disabled = isVal;
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ${!isVal ? (selectedOption === i ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 bg-white') : (i === q.correctIndex ? 'border-emerald-500 bg-emerald-50' : (i === selectedOption ? 'border-rose-500 bg-rose-50' : 'border-slate-200 opacity-60'))}`;
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold shrink-0">${['A','B','C','D'][i]}</span><span class="text-sm font-medium">${escapeHTML(txt)}</span>`;
+                if (!isVal) btn.onclick = () => { selectedOption = i; userAnswers[currentIndex] = i; renderQuestion(); };
+                oc.appendChild(btn);
+            });
+            const fb = document.getElementById('feedback-box'), vb = document.getElementById('validate-btn'), nb = document.getElementById('next-btn');
+            if (feedbackMode === 'immediate') {
+                if (isVal) { fb.classList.remove('hidden'); document.getElementById('feedback-title').textContent = selectedOption === q.correctIndex ? '✓ Bonne réponse !' : '✗ Incorrect'; document.getElementById('feedback-explanation').textContent = q.explanation; vb.classList.add('hidden'); nb.classList.remove('hidden'); nb.textContent = currentIndex === 19 ? 'Voir mon score ✓' : 'Question suivante →'; }
+                else { fb.classList.add('hidden'); vb.classList.remove('hidden'); nb.classList.add('hidden'); }
+            } else { fb.classList.add('hidden'); vb.classList.add('hidden'); nb.classList.remove('hidden'); nb.textContent = currentIndex === 19 ? 'Terminer ✓' : 'Suivant →'; }
+        }
+        document.getElementById('mode-immediate-btn').onclick = () => setFeedbackMode('immediate');
+        document.getElementById('mode-end-btn').onclick = () => setFeedbackMode('end');
+        document.getElementById('start-btn').onclick = startQuiz;
+        document.getElementById('prev-btn').onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+        document.getElementById('validate-btn').onclick = () => { if (selectedOption === null) return; validatedState[currentIndex] = true; renderQuestion(); };
+        document.getElementById('next-btn').onclick = () => {
+            if (currentIndex < 19) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                quizScreen.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+                let sc = 0;
+                activeQuestions.forEach((q, i) => { if (userAnswers[i] === q.correctIndex) sc++; });
+                document.getElementById('final-score').textContent = sc;
+                document.getElementById('final-percentage').textContent = `${Math.round(sc / 20 * 100)} % de réussite`;
+
+                const appBox = document.getElementById('appreciation-box');
+                if (sc >= 17) {
+                    appBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm mb-8";
+                    appBox.innerHTML = "<strong>Excellent !</strong> Les jointures internes et externes sont bien maîtrisées.";
+                } else if (sc >= 12) {
+                    appBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm mb-8";
+                    appBox.innerHTML = "<strong>Bon travail !</strong> Relisez le corrigé pour consolider les points à revoir.";
+                } else {
+                    appBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm mb-8";
+                    appBox.innerHTML = "<strong>À retravailler.</strong> Parcourez les explications ci-dessous puis réessayez.";
+                }
+
+                const breakdown = document.getElementById('level-breakdown');
+                breakdown.innerHTML = '';
+                [1, 2, 3, 4].forEach(lvl => {
+                    const totalLvl = activeQuestions.filter(q => q.level === lvl).length;
+                    let okLvl = 0;
+                    activeQuestions.forEach((q, idx) => { if (q.level === lvl && userAnswers[idx] === q.correctIndex) okLvl++; });
+                    const cfg = levelsConfig[lvl];
+                    const card = document.createElement('div');
+                    card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-left';
+                    card.innerHTML = `<div class="flex justify-between text-xs font-bold mb-1.5"><span>${cfg.shortTitle}</span><span>${okLvl} / ${totalLvl}</span></div><div class="w-full bg-slate-200 rounded-full h-2"><div class="${cfg.barColor} h-2 rounded-full" style="width:${Math.round(okLvl / totalLvl * 100)}%"></div></div>`;
+                    breakdown.appendChild(card);
+                });
+
+                const revList = document.getElementById('review-list');
+                revList.innerHTML = '';
+                activeQuestions.forEach((q, idx) => {
+                    const ans = userAnswers[idx];
+                    const ok = ans === q.correctIndex;
+                    const art = document.createElement('article');
+                    art.className = `bg-white rounded-2xl border p-5 shadow-sm text-left ${ok ? 'border-emerald-200' : 'border-rose-200'}`;
+                    art.innerHTML = `
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-700">Question ${idx + 1} • ${escapeHTML(levelsConfig[q.level].shortTitle)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${ok ? 'Correct' : 'Incorrect'}</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm mb-2">${escapeHTML(q.question)}</p>
+                        <p class="text-xs mb-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>Votre réponse :</strong> ${escapeHTML(ans !== null ? q.options[ans] : 'Aucune')}</p>
+                        ${!ok ? `<p class="text-xs text-emerald-800 mb-2"><strong>Bonne réponse :</strong> ${escapeHTML(q.options[q.correctIndex])}</p>` : ''}
+                        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/80"><strong>Explication :</strong> ${escapeHTML(q.explanation)}</p>
+                    `;
+                    revList.appendChild(art);
+                });
+            }
+        };
+        document.getElementById('restart-btn').onclick = startQuiz;
+    </script>
+</body>
+</html>

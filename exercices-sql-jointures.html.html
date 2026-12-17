@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices SQL : Rédiger des Jointures (20 Défis Progressifs)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm">
+                    SQL&gt;_
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Ateliers SQL : Écrire ses Jointures</h1>
+                    <p class="text-xs text-slate-500">Pratique guidée • Niveau Lycée (Initiation / SES)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="ressources_activit_s_de_cours" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-slate-200 transition-colors">
+                    ← Accueil
+                </a>
+                <span id="header-score-pill" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Score : 0
+                </span>
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    20 exercices
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <section id="start-screen" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mb-5">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Écrire ses requêtes de Jointure</h2>
+                <p class="text-slate-600 max-w-xl mx-auto mb-8 leading-relaxed text-sm sm:text-base">
+                    Passez de la théorie à la pratique ! Rédigez vous-même <strong>20 requêtes SQL progressives</strong> réparties en <strong>4 paliers</strong>, avec vérification intelligente de votre syntaxe (majuscules/minuscules et espaces tolérés).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto mb-8">
+                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80 flex items-start gap-3">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-xs mt-0.5 shrink-0">Palier 1</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Premiers pas avec INNER JOIN</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Ex 1 à 5 : Relier 2 tables avec <code>INNER JOIN ... ON</code> et choisir ses colonnes.</p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200/80 flex items-start gap-3">
+                    <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white font-bold text-xs mt-0.5 shrink-0">Palier 2</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Filtrer et trier une jointure</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Ex 6 à 10 : Ajouter <code>WHERE</code>, <code>ORDER BY</code>, <code>DISTINCT</code> et les alias.</p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 flex items-start gap-3">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-600 text-white font-bold text-xs mt-0.5 shrink-0">Palier 3</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Jointures externes (LEFT JOIN)</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Ex 11 à 15 : Conserver toutes les lignes à gauche et repérer <code>IS NULL</code>.</p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 flex items-start gap-3">
+                    <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white font-bold text-xs mt-0.5 shrink-0">Palier 4</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Mise en situation complète</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Ex 16 à 20 : Enchaîner 2 jointures, compter avec <code>COUNT</code> et choisir le bon type.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto mb-8 rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-inner">
+                <div class="px-4 py-2 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-slate-300">Bases utilisées dans les exercices</span>
+                    <span class="text-[11px] font-mono text-indigo-300"># = Clé étrangère</span>
+                </div>
+                <pre class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed"><span class="text-emerald-300 font-semibold">Lycée :</span>   Classes(<span class="underline decoration-amber-400">id_classe</span>, nom_classe)  •  Eleves(<span class="underline decoration-amber-400">id_eleve</span>, nom, #id_classe)
+<span class="text-sky-300 font-semibold">Librairie:</span> Clients(<span class="underline decoration-amber-400">id_client</span>, nom, ville)  •  Commandes(<span class="underline decoration-amber-400">id_cmd</span>, date_cmd, #id_client)</pre>
+            </div>
+
+            <div class="max-w-2xl mx-auto mb-8">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 text-center mb-3">Choisissez votre format d'entraînement</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Format d'entraînement">
+                    <button type="button" id="mode-formation-btn" data-mode="formation" class="mode-option text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition-all cursor-pointer flex items-start gap-3 shadow-sm">
+                        <span class="w-5 h-5 rounded-full border-2 border-indigo-600 flex items-center justify-center mt-0.5 shrink-0 bg-white">
+                            <span class="mode-dot w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                        </span>
+                        <div>
+                            <div class="text-sm font-bold text-indigo-950">Mode Formation</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Correction et requête attendue affichées juste après chaque exercice, avec bouton d'indice.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" id="mode-examen-btn" data-mode="examen" class="mode-option text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 transition-all cursor-pointer flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center mt-0.5 shrink-0 bg-white">
+                            <span class="mode-dot w-2.5 h-2.5 rounded-full bg-transparent"></span>
+                        </span>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Mode Examen</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Enchaînez les 20 requêtes en autonomie, puis obtenez votre note et le corrigé complet à la fin.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button id="start-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm transition-all cursor-pointer">
+                    Démarrer les exercices (20 défis)
+                </button>
+            </div>
+        </section>
+
+        <section id="quiz-screen" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-medium mb-2.5">
+                    <span id="question-counter" class="font-bold text-slate-800">Exercice 1 / 20</span>
+                    <span id="level-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Palier 1 • Premiers pas avec INNER JOIN
+                    </span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-4"></h2>
+
+                <div id="schema-container" class="mb-5">
+                    <div class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-inner">
+                        <div class="px-4 py-1.5 bg-slate-800/80 border-b border-slate-700/80 flex items-center justify-between">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Structure des tables</span>
+                            <span class="text-[11px] font-mono text-amber-300"># = Clé étrangère</span>
+                        </div>
+                        <pre class="p-3.5 text-xs sm:text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed"><code id="schema-code"></code></pre>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="sql-input" class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                            Votre requête SQL :
+                        </label>
+                        <button type="button" id="hint-btn" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                            💡 Besoin d'un indice ?
+                        </button>
+                    </div>
+
+                    <div id="hint-box" class="hidden p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-indigo-950 text-xs sm:text-sm"></div>
+
+                    <div class="relative">
+                        <textarea
+                            id="sql-input"
+                            rows="4"
+                            spellcheck="false"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            placeholder="SELECT ...&#10;FROM ...&#10;INNER JOIN ... ON ... ;"
+                            class="w-full p-4 rounded-xl bg-slate-950 text-emerald-300 placeholder-slate-600 font-mono text-sm leading-relaxed border-2 border-slate-800 focus:border-indigo-500 focus:outline-none transition-colors resize-y"
+                        ></textarea>
+                    </div>
+
+                    <div id="quick-keywords" class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span class="text-[11px] text-slate-400 mr-1">Aide saisie :</span>
+                        <button type="button" data-kw="SELECT " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">SELECT</button>
+                        <button type="button" data-kw="FROM " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">FROM</button>
+                        <button type="button" data-kw="INNER JOIN " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">INNER JOIN</button>
+                        <button type="button" data-kw="LEFT JOIN " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">LEFT JOIN</button>
+                        <button type="button" data-kw="ON " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">ON</button>
+                        <button type="button" data-kw="WHERE " class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">WHERE</button>
+                        <button type="button" data-kw="IS NULL" class="kw-chip px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs font-medium transition-colors cursor-pointer">IS NULL</button>
+                    </div>
+                </div>
+
+                <div id="validation-msg" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <span id="validation-msg-text">Écrivez d'abord une requête SQL avant de valider.</span>
+                </div>
+
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-sm leading-relaxed space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-bold text-base" id="feedback-title"></div>
+                    </div>
+
+                    <div id="expected-solution-wrapper" class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+                        <div class="px-3.5 py-1.5 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-300">Correction attendue</span>
+                        </div>
+                        <pre class="p-3.5 text-xs sm:text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed"><code id="expected-solution-code"></code></pre>
+                    </div>
+
+                    <p id="feedback-explanation" class="text-slate-700"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+                <button id="prev-btn" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+                    ← Précédent
+                </button>
+                <div class="flex items-center gap-3">
+                    <button id="validate-btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer">
+                        Vérifier ma requête
+                    </button>
+                    <button id="next-btn" class="hidden px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer">
+                        Exercice suivant →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="results-screen" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm text-center">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 mb-3">
+                    Bilan des 20 exercices SQL
+                </span>
+
+                <div class="flex items-baseline justify-center gap-2 my-2">
+                    <span id="final-score" class="text-5xl sm:text-6xl font-extrabold text-slate-900">0</span>
+                    <span class="text-2xl font-bold text-slate-400">/ 20</span>
+                </div>
+                <p id="final-percentage" class="text-lg font-semibold text-indigo-600 mb-5">0 % de réussite</p>
+
+                <div id="appreciation-box" class="max-w-xl mx-auto p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm sm:text-base mb-8"></div>
+
+                <div class="max-w-2xl mx-auto text-left mb-8">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">Résultats par palier de difficulté</h3>
+                    <div id="level-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="restart-btn" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                        Recommencer les exercices
+                    </button>
+                    <a href="#review-section" class="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-medium rounded-xl transition-colors">
+                        Voir toutes les corrections ↓
+                    </a>
+                </div>
+            </div>
+
+            <div id="review-section" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900">Corrigé détaillé de vos 20 requêtes</h3>
+                    <span class="text-xs font-medium text-slate-500">20 exercices</span>
+                </div>
+                <div id="review-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-12">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-500">
+            Ateliers pratiques SQL : Écriture de jointures — Niveau Lycée (Initiation / SES)
+        </div>
+    </footer>
+
+    <script>
+        const levelsConfig = {
+            1: {
+                label: "Palier 1 • Premiers pas avec INNER JOIN",
+                shortTitle: "Palier 1 : Bases INNER JOIN",
+                badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                barColor: "bg-emerald-500"
+            },
+            2: {
+                label: "Palier 2 • Filtrer et trier une jointure",
+                shortTitle: "Palier 2 : Filtres & Tris",
+                badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
+                barColor: "bg-sky-500"
+            },
+            3: {
+                label: "Palier 3 • Jointures externes (LEFT JOIN)",
+                shortTitle: "Palier 3 : LEFT JOIN & NULL",
+                badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+                barColor: "bg-amber-500"
+            },
+            4: {
+                label: "Palier 4 • Mise en situation complète",
+                shortTitle: "Palier 4 : Synthèse",
+                badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+                barColor: "bg-rose-500"
+            }
+        };
+
+        const exercisesData = [
+            {
+                id: 1,
+                level: 1,
+                question: "Écrivez une requête qui affiche toutes les colonnes (*) en reliant la table Eleves à la table Classes grâce à leur identifiant de classe.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Utilisez : SELECT * FROM Eleves INNER JOIN Classes ON Eleves.id_classe = Classes.id_classe;",
+                sampleSolution: "SELECT *\nFROM Eleves\nINNER JOIN Classes ON Eleves.id_classe = Classes.id_classe;",
+                acceptedPatterns: [
+                    /^SELECT\s+\*\s+FROM\s+ELEVES\s+(?:INNER\s+)?JOIN\s+CLASSES\s+ON\s+(?:ELEVES\.ID_CLASSE\s*=\s*CLASSES\.ID_CLASSE|CLASSES\.ID_CLASSE\s*=\s*ELEVES\.ID_CLASSE)\s*;?$/i,
+                    /^SELECT\s+\*\s+FROM\s+CLASSES\s+(?:INNER\s+)?JOIN\s+ELEVES\s+ON\s+(?:ELEVES\.ID_CLASSE\s*=\s*CLASSES\.ID_CLASSE|CLASSES\.ID_CLASSE\s*=\s*ELEVES\.ID_CLASSE)\s*;?$/i
+                ],
+                explanation: "Pour relier deux tables, on indique la première après FROM, la seconde après INNER JOIN, puis la correspondance entre clé étrangère et clé primaire après ON."
+            },
+            {
+                id: 2,
+                level: 1,
+                question: "Affichez uniquement le nom de chaque élève (Eleves.nom) et le nom de sa classe (Classes.nom_classe).",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Remplacez * par Eleves.nom, Classes.nom_classe dans la clause SELECT.",
+                sampleSolution: "SELECT Eleves.nom, Classes.nom_classe\nFROM Eleves\nINNER JOIN Classes ON Eleves.id_classe = Classes.id_classe;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.)?NOM\s*,\s*(?:CLASSES\.)?NOM_CLASSE\s+FROM\s+ELEVES\s+(?:INNER\s+)?JOIN\s+CLASSES\s+ON\s+(?:ELEVES\.ID_CLASSE\s*=\s*CLASSES\.ID_CLASSE|CLASSES\.ID_CLASSE\s*=\s*ELEVES\.ID_CLASSE)\s*;?$/i,
+                    /^SELECT\s+(?:ELEVES\.)?NOM\s*,\s*(?:CLASSES\.)?NOM_CLASSE\s+FROM\s+CLASSES\s+(?:INNER\s+)?JOIN\s+ELEVES\s+ON\s+(?:ELEVES\.ID_CLASSE\s*=\s*CLASSES\.ID_CLASSE|CLASSES\.ID_CLASSE\s*=\s*ELEVES\.ID_CLASSE)\s*;?$/i
+                ],
+                explanation: "Dans le SELECT, on liste uniquement les colonnes souhaitées séparées par une virgule : Eleves.nom, Classes.nom_classe."
+            },
+            {
+                id: 3,
+                level: 1,
+                question: "Reliez les tables Commandes et Clients pour afficher le numéro de commande (Commandes.id_cmd) et le nom du client (Clients.nom).",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Le lien entre les deux tables se fait sur la colonne id_client.",
+                sampleSolution: "SELECT Commandes.id_cmd, Clients.nom\nFROM Commandes\nINNER JOIN Clients ON Commandes.id_client = Clients.id_client;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:COMMANDES\.)?ID_CMD\s*,\s*(?:CLIENTS\.)?NOM\s+FROM\s+COMMANDES\s+(?:INNER\s+)?JOIN\s+CLIENTS\s+ON\s+(?:COMMANDES\.ID_CLIENT\s*=\s*CLIENTS\.ID_CLIENT|CLIENTS\.ID_CLIENT\s*=\s*COMMANDES\.ID_CLIENT)\s*;?$/i,
+                    /^SELECT\s+(?:COMMANDES\.)?ID_CMD\s*,\s*(?:CLIENTS\.)?NOM\s+FROM\s+CLIENTS\s+(?:INNER\s+)?JOIN\s+COMMANDES\s+ON\s+(?:COMMANDES\.ID_CLIENT\s*=\s*CLIENTS\.ID_CLIENT|CLIENTS\.ID_CLIENT\s*=\s*COMMANDES\.ID_CLIENT)\s*;?$/i
+                ],
+                explanation: "On relie Commandes.id_client (clé étrangère) à Clients.id_client (clé primaire)."
+            },
+            {
+                id: 4,
+                level: 1,
+                question: "Affichez le nom du client (Clients.nom), sa ville (Clients.ville) et la date de sa commande (Commandes.date_cmd).",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Listez les 3 colonnes dans le SELECT dans cet ordre : Clients.nom, Clients.ville, Commandes.date_cmd.",
+                sampleSolution: "SELECT Clients.nom, Clients.ville, Commandes.date_cmd\nFROM Clients\nINNER JOIN Commandes ON Clients.id_client = Commandes.id_client;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLIENTS\.)?NOM\s*,\s*(?:CLIENTS\.)?VILLE\s*,\s*(?:COMMANDES\.)?DATE_CMD\s+FROM\s+(?:CLIENTS|COMMANDES)\s+(?:INNER\s+)?JOIN\s+(?:CLIENTS|COMMANDES)\s+ON\s+(?:CLIENTS\.ID_CLIENT\s*=\s*COMMANDES\.ID_CLIENT|COMMANDES\.ID_CLIENT\s*=\s*CLIENTS\.ID_CLIENT)\s*;?$/i
+                ],
+                explanation: "Une fois la jointure écrite, on peut piocher librement des colonnes dans l'une ou l'autre des deux tables."
+            },
+            {
+                id: 5,
+                level: 1,
+                question: "Reprenez la jointure entre Eleves et Classes en utilisant les alias 'e' pour Eleves et 'c' pour Classes, afin d'afficher e.nom et c.nom_classe.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Écrivez FROM Eleves e INNER JOIN Classes c ON e.id_classe = c.id_classe;",
+                sampleSolution: "SELECT e.nom, c.nom_classe\nFROM Eleves e\nINNER JOIN Classes c ON e.id_classe = c.id_classe;",
+                acceptedPatterns: [
+                    /^SELECT\s+E\.NOM\s*,\s*C\.NOM_CLASSE\s+FROM\s+ELEVES\s+(?:AS\s+)?E\s+(?:INNER\s+)?JOIN\s+CLASSES\s+(?:AS\s+)?C\s+ON\s+(?:E\.ID_CLASSE\s*=\s*C\.ID_CLASSE|C\.ID_CLASSE\s*=\s*E\.ID_CLASSE)\s*;?$/i,
+                    /^SELECT\s+E\.NOM\s*,\s*C\.NOM_CLASSE\s+FROM\s+CLASSES\s+(?:AS\s+)?C\s+(?:INNER\s+)?JOIN\s+ELEVES\s+(?:AS\s+)?E\s+ON\s+(?:E\.ID_CLASSE\s*=\s*C\.ID_CLASSE|C\.ID_CLASSE\s*=\s*E\.ID_CLASSE)\s*;?$/i
+                ],
+                explanation: "Les alias raccourcissent l'écriture : une fois 'Eleves e' et 'Classes c' définis, on utilise e.nom, c.nom_classe et e.id_classe = c.id_classe."
+            },
+            {
+                id: 6,
+                level: 2,
+                question: "Affichez le nom des élèves (Eleves.nom) qui appartiennent à la classe nommée 'Terminale A'.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Ajoutez WHERE Classes.nom_classe = 'Terminale A' à la fin de la jointure.",
+                sampleSolution: "SELECT Eleves.nom\nFROM Eleves\nINNER JOIN Classes ON Eleves.id_classe = Classes.id_classe\nWHERE Classes.nom_classe = 'Terminale A';",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.|E\.)?NOM\s+FROM\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+(?:INNER\s+)?JOIN\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s+WHERE\s+(?:CLASSES\.|C\.)?NOM_CLASSE\s*=\s*'TERMINALE A'\s*;?$/i
+                ],
+                explanation: "La clause WHERE se place toujours après la clause JOIN ... ON pour filtrer le résultat."
+            },
+            {
+                id: 7,
+                level: 2,
+                question: "Affichez les numéros de commande (Commandes.id_cmd) passées par les clients habitant à 'Paris'.",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Reliez Commandes et Clients, puis filtrez avec WHERE Clients.ville = 'Paris'.",
+                sampleSolution: "SELECT Commandes.id_cmd\nFROM Commandes\nINNER JOIN Clients ON Commandes.id_client = Clients.id_client\nWHERE Clients.ville = 'Paris';",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:COMMANDES\.|CO\.|C\.)?ID_CMD\s+FROM\s+(?:COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?|CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?)\s+(?:INNER\s+)?JOIN\s+(?:COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?|CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?)\s+ON\s+(?:(?:COMMANDES|CO|C)\.ID_CLIENT\s*=\s*(?:CLIENTS|CL|C)\.ID_CLIENT|(?:CLIENTS|CL|C)\.ID_CLIENT\s*=\s*(?:COMMANDES|CO|C)\.ID_CLIENT)\s+WHERE\s+(?:CLIENTS\.|CL\.|C\.)?VILLE\s*=\s*'PARIS'\s*;?$/i
+                ],
+                explanation: "Même si la colonne 'ville' n'est pas affichée dans le SELECT, on peut l'utiliser dans le WHERE grâce à la jointure."
+            },
+            {
+                id: 8,
+                level: 2,
+                question: "Affichez le nom des élèves (Eleves.nom) et le nom de leur classe (Classes.nom_classe), triés par ordre alphabétique du nom d'élève.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Ajoutez ORDER BY Eleves.nom (ou ORDER BY Eleves.nom ASC) à la fin.",
+                sampleSolution: "SELECT Eleves.nom, Classes.nom_classe\nFROM Eleves\nINNER JOIN Classes ON Eleves.id_classe = Classes.id_classe\nORDER BY Eleves.nom ASC;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.|E\.)?NOM\s*,\s*(?:CLASSES\.|C\.)?NOM_CLASSE\s+FROM\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+(?:INNER\s+)?JOIN\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s+ORDER\s+BY\s+(?:ELEVES\.|E\.)?NOM(?:\s+ASC)?\s*;?$/i
+                ],
+                explanation: "ORDER BY Eleves.nom (avec ASC implicite ou explicite) trie les lignes par ordre alphabétique croissant."
+            },
+            {
+                id: 9,
+                level: 2,
+                question: "Affichez sans doublon (DISTINCT) les villes des clients qui ont passé au moins une commande.",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Utilisez SELECT DISTINCT Clients.ville avec un INNER JOIN entre Clients et Commandes.",
+                sampleSolution: "SELECT DISTINCT Clients.ville\nFROM Clients\nINNER JOIN Commandes ON Clients.id_client = Commandes.id_client;",
+                acceptedPatterns: [
+                    /^SELECT\s+DISTINCT\s+(?:CLIENTS\.|CL\.|C\.)?VILLE\s+FROM\s+(?:CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?|COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?)\s+(?:INNER\s+)?JOIN\s+(?:CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?|COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?)\s+ON\s+(?:(?:CLIENTS|CL|C)\.ID_CLIENT\s*=\s*(?:COMMANDES|CO|C)\.ID_CLIENT|(?:COMMANDES|CO|C)\.ID_CLIENT\s*=\s*(?:CLIENTS|CL|C)\.ID_CLIENT)\s*;?$/i
+                ],
+                explanation: "Le INNER JOIN ne garde que les clients ayant une commande, et DISTINCT évite d'afficher plusieurs fois la même ville."
+            },
+            {
+                id: 10,
+                level: 2,
+                question: "Affichez le titre des livres (Livres.titre) empruntés par le lecteur numéro 7 (Emprunts.id_lecteur = 7).",
+                schema: "Livres(id_livre, titre)\nEmprunts(id_emprunt, #id_lecteur, #id_livre)",
+                hint: "Reliez Livres et Emprunts sur id_livre, puis filtrez avec WHERE Emprunts.id_lecteur = 7.",
+                sampleSolution: "SELECT Livres.titre\nFROM Livres\nINNER JOIN Emprunts ON Livres.id_livre = Emprunts.id_livre\nWHERE Emprunts.id_lecteur = 7;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:LIVRES\.|L\.)?TITRE\s+FROM\s+(?:LIVRES(?:\s+(?:AS\s+)?L)?|EMPRUNTS(?:\s+(?:AS\s+)?E)?)\s+(?:INNER\s+)?JOIN\s+(?:LIVRES(?:\s+(?:AS\s+)?L)?|EMPRUNTS(?:\s+(?:AS\s+)?E)?)\s+ON\s+(?:(?:LIVRES|L)\.ID_LIVRE\s*=\s*(?:EMPRUNTS|E)\.ID_LIVRE|(?:EMPRUNTS|E)\.ID_LIVRE\s*=\s*(?:LIVRES|L)\.ID_LIVRE)\s+WHERE\s+(?:EMPRUNTS\.|E\.)?ID_LECTEUR\s*=\s*7\s*;?$/i
+                ],
+                explanation: "La table Emprunts contient id_lecteur et id_livre : on joint Livres à Emprunts et on filtre id_lecteur = 7."
+            },
+            {
+                id: 11,
+                level: 3,
+                question: "Affichez le nom de TOUS les élèves (Eleves.nom) ainsi que le nom de leur classe (Classes.nom_classe), y compris les élèves qui n'ont pas encore de classe.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Placez Eleves à gauche et remplacez INNER JOIN par LEFT JOIN.",
+                sampleSolution: "SELECT Eleves.nom, Classes.nom_classe\nFROM Eleves\nLEFT JOIN Classes ON Eleves.id_classe = Classes.id_classe;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.|E\.)?NOM\s*,\s*(?:CLASSES\.|C\.)?NOM_CLASSE\s+FROM\s+ELEVES(?:\s+(?:AS\s+)?E)?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+CLASSES(?:\s+(?:AS\s+)?C)?\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s*;?$/i
+                ],
+                explanation: "LEFT JOIN conserve toutes les lignes de la table de gauche (Eleves), même lorsque id_classe est NULL."
+            },
+            {
+                id: 12,
+                level: 3,
+                question: "Affichez le nom de TOUS les clients (Clients.nom) et le numéro de leurs commandes (Commandes.id_cmd), y compris les clients sans commande.",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Utilisez FROM Clients LEFT JOIN Commandes ON Clients.id_client = Commandes.id_client;",
+                sampleSolution: "SELECT Clients.nom, Commandes.id_cmd\nFROM Clients\nLEFT JOIN Commandes ON Clients.id_client = Commandes.id_client;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLIENTS\.|CL\.|C\.)?NOM\s*,\s*(?:COMMANDES\.|CO\.|C\.)?ID_CMD\s+FROM\s+CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?\s+ON\s+(?:(?:CLIENTS|CL|C)\.ID_CLIENT\s*=\s*(?:COMMANDES|CO|C)\.ID_CLIENT|(?:COMMANDES|CO|C)\.ID_CLIENT\s*=\s*(?:CLIENTS|CL|C)\.ID_CLIENT)\s*;?$/i
+                ],
+                explanation: "En plaçant Clients à gauche du LEFT JOIN, tous les clients apparaissent, avec NULL dans id_cmd s'ils n'ont rien commandé."
+            },
+            {
+                id: 13,
+                level: 3,
+                question: "Affichez uniquement le nom des élèves (Eleves.nom) qui n'ont AUCUNE classe attribuée (en utilisant un LEFT JOIN).",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Faites un LEFT JOIN de Eleves vers Classes, puis ajoutez WHERE Classes.id_classe IS NULL.",
+                sampleSolution: "SELECT Eleves.nom\nFROM Eleves\nLEFT JOIN Classes ON Eleves.id_classe = Classes.id_classe\nWHERE Classes.id_classe IS NULL;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.|E\.)?NOM\s+FROM\s+ELEVES(?:\s+(?:AS\s+)?E)?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+CLASSES(?:\s+(?:AS\s+)?C)?\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s+WHERE\s+(?:CLASSES\.|C\.|ELEVES\.|E\.)?ID_CLASSE\s+IS\s+NULL\s*;?$/i
+                ],
+                explanation: "Après le LEFT JOIN, les élèves sans classe ont la valeur NULL dans les colonnes de Classes : WHERE Classes.id_classe IS NULL permet de les isoler."
+            },
+            {
+                id: 14,
+                level: 3,
+                question: "Affichez le nom des clients (Clients.nom) qui n'ont jamais passé de commande (avec LEFT JOIN et IS NULL).",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Faites un LEFT JOIN de Clients vers Commandes, puis filtrez WHERE Commandes.id_cmd IS NULL (ou Commandes.id_client IS NULL).",
+                sampleSolution: "SELECT Clients.nom\nFROM Clients\nLEFT JOIN Commandes ON Clients.id_client = Commandes.id_client\nWHERE Commandes.id_cmd IS NULL;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLIENTS\.|CL\.|C\.)?NOM\s+FROM\s+CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?\s+ON\s+(?:(?:CLIENTS|CL|C)\.ID_CLIENT\s*=\s*(?:COMMANDES|CO|C)\.ID_CLIENT|(?:COMMANDES|CO|C)\.ID_CLIENT\s*=\s*(?:CLIENTS|CL|C)\.ID_CLIENT)\s+WHERE\s+(?:COMMANDES\.|CO\.|C\.)?(?:ID_CMD|ID_CLIENT)\s+IS\s+NULL\s*;?$/i
+                ],
+                explanation: "C'est un grand classique en SQL : LEFT JOIN suivi de WHERE table_droite.cle IS NULL trouve les éléments sans correspondance."
+            },
+            {
+                id: 15,
+                level: 3,
+                question: "Affichez le nom de TOUTES les classes (Classes.nom_classe), même celles qui n'ont aucun élève, ainsi que le nom des élèves (Eleves.nom).",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Pour garder toutes les classes, placez Classes à gauche : FROM Classes LEFT JOIN Eleves ON ...",
+                sampleSolution: "SELECT Classes.nom_classe, Eleves.nom\nFROM Classes\nLEFT JOIN Eleves ON Classes.id_classe = Eleves.id_classe;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLASSES\.|C\.)?NOM_CLASSE\s*,\s*(?:ELEVES\.|E\.)?NOM\s+FROM\s+CLASSES(?:\s+(?:AS\s+)?C)?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+ELEVES(?:\s+(?:AS\s+)?E)?\s+ON\s+(?:(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE|(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE)\s*;?$/i
+                ],
+                explanation: "Ici, c'est la table Classes que l'on veut conserver en entier : on la place donc en premier (à gauche) devant LEFT JOIN Eleves."
+            },
+            {
+                id: 16,
+                level: 4,
+                question: "Enchaînez deux jointures pour afficher le nom du client (Clients.nom) et le titre du livre (Livres.titre) commandé.",
+                schema: "Clients(id_client, nom)\nEmprunts(id_emprunt, #id_client, #id_livre)\nLivres(id_livre, titre)",
+                hint: "Reliez Clients à Emprunts (sur id_client), puis ajoutez un second INNER JOIN vers Livres (sur id_livre).",
+                sampleSolution: "SELECT Clients.nom, Livres.titre\nFROM Clients\nINNER JOIN Emprunts ON Clients.id_client = Emprunts.id_client\nINNER JOIN Livres ON Emprunts.id_livre = Livres.id_livre;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLIENTS\.|C\.)?NOM\s*,\s*(?:LIVRES\.|L\.)?TITRE\s+FROM\s+CLIENTS(?:\s+(?:AS\s+)?C)?\s+(?:INNER\s+)?JOIN\s+EMPRUNTS(?:\s+(?:AS\s+)?E)?\s+ON\s+(?:(?:CLIENTS|C)\.ID_CLIENT\s*=\s*(?:EMPRUNTS|E)\.ID_CLIENT|(?:EMPRUNTS|E)\.ID_CLIENT\s*=\s*(?:CLIENTS|C)\.ID_CLIENT)\s+(?:INNER\s+)?JOIN\s+LIVRES(?:\s+(?:AS\s+)?L)?\s+ON\s+(?:(?:EMPRUNTS|E)\.ID_LIVRE\s*=\s*(?:LIVRES|L)\.ID_LIVRE|(?:LIVRES|L)\.ID_LIVRE\s*=\s*(?:EMPRUNTS|E)\.ID_LIVRE)\s*;?$/i,
+                    /^SELECT\s+(?:CLIENTS\.|C\.)?NOM\s*,\s*(?:LIVRES\.|L\.)?TITRE\s+FROM\s+LIVRES(?:\s+(?:AS\s+)?L)?\s+(?:INNER\s+)?JOIN\s+EMPRUNTS(?:\s+(?:AS\s+)?E)?\s+ON\s+(?:(?:EMPRUNTS|E)\.ID_LIVRE\s*=\s*(?:LIVRES|L)\.ID_LIVRE|(?:LIVRES|L)\.ID_LIVRE\s*=\s*(?:EMPRUNTS|E)\.ID_LIVRE)\s+(?:INNER\s+)?JOIN\s+CLIENTS(?:\s+(?:AS\s+)?C)?\s+ON\s+(?:(?:CLIENTS|C)\.ID_CLIENT\s*=\s*(?:EMPRUNTS|E)\.ID_CLIENT|(?:EMPRUNTS|E)\.ID_CLIENT\s*=\s*(?:CLIENTS|C)\.ID_CLIENT)\s*;?$/i
+                ],
+                explanation: "La table intermédiaire Emprunts sert de pont : on enchaîne simplement deux clauses INNER JOIN ... ON."
+            },
+            {
+                id: 17,
+                level: 4,
+                question: "Comptez le nombre total d'élèves (COUNT(*)) inscrits dans la classe 'Seconde B'.",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Utilisez SELECT COUNT(*) FROM Eleves INNER JOIN Classes ON ... WHERE Classes.nom_classe = 'Seconde B';",
+                sampleSolution: "SELECT COUNT(*)\nFROM Eleves\nINNER JOIN Classes ON Eleves.id_classe = Classes.id_classe\nWHERE Classes.nom_classe = 'Seconde B';",
+                acceptedPatterns: [
+                    /^SELECT\s+COUNT\s*\(\s*(?:\*|(?:ELEVES\.|E\.)?ID_ELEVE)\s*\)\s+FROM\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+(?:INNER\s+)?JOIN\s+(?:ELEVES(?:\s+(?:AS\s+)?E)?|CLASSES(?:\s+(?:AS\s+)?C)?)\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s+WHERE\s+(?:CLASSES\.|C\.)?NOM_CLASSE\s*=\s*'SECONDE B'\s*;?$/i
+                ],
+                explanation: "On joint Eleves et Classes, on filtre sur 'Seconde B', et COUNT(*) compte le nombre de lignes obtenues."
+            },
+            {
+                id: 18,
+                level: 4,
+                question: "Affichez le nom des clients (Clients.nom) de 'Lyon' et la date de leurs commandes (Commandes.date_cmd), triés par date décroissante (DESC).",
+                schema: "Clients(id_client, nom, ville)\nCommandes(id_cmd, date_cmd, #id_client)",
+                hint: "Enchaînez JOIN ... ON, puis WHERE Clients.ville = 'Lyon', puis ORDER BY Commandes.date_cmd DESC.",
+                sampleSolution: "SELECT Clients.nom, Commandes.date_cmd\nFROM Clients\nINNER JOIN Commandes ON Clients.id_client = Commandes.id_client\nWHERE Clients.ville = 'Lyon'\nORDER BY Commandes.date_cmd DESC;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:CLIENTS\.|CL\.|C\.)?NOM\s*,\s*(?:COMMANDES\.|CO\.|C\.)?DATE_CMD\s+FROM\s+(?:CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?|COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?)\s+(?:INNER\s+)?JOIN\s+(?:CLIENTS(?:\s+(?:AS\s+)?(?:CL|C))?|COMMANDES(?:\s+(?:AS\s+)?(?:CO|C))?)\s+ON\s+(?:(?:CLIENTS|CL|C)\.ID_CLIENT\s*=\s*(?:COMMANDES|CO|C)\.ID_CLIENT|(?:COMMANDES|CO|C)\.ID_CLIENT\s*=\s*(?:CLIENTS|CL|C)\.ID_CLIENT)\s+WHERE\s+(?:CLIENTS\.|CL\.|C\.)?VILLE\s*=\s*'LYON'\s+ORDER\s+BY\s+(?:COMMANDES\.|CO\.|C\.)?DATE_CMD\s+DESC\s*;?$/i
+                ],
+                explanation: "L'ordre des clauses SQL est toujours : SELECT -> FROM -> JOIN ... ON -> WHERE -> ORDER BY."
+            },
+            {
+                id: 19,
+                level: 4,
+                question: "Affichez le nom des produits (Produits.nom_produit) qui n'ont jamais été commandés (absents de Lignes_Cmd).",
+                schema: "Produits(id_produit, nom_produit, prix)\nLignes_Cmd(id_ligne, #id_cmd, #id_produit)",
+                hint: "Utilisez FROM Produits LEFT JOIN Lignes_Cmd ON Produits.id_produit = Lignes_Cmd.id_produit WHERE Lignes_Cmd.id_produit IS NULL;",
+                sampleSolution: "SELECT Produits.nom_produit\nFROM Produits\nLEFT JOIN Lignes_Cmd ON Produits.id_produit = Lignes_Cmd.id_produit\nWHERE Lignes_Cmd.id_produit IS NULL;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:PRODUITS\.|P\.)?NOM_PRODUIT\s+FROM\s+PRODUITS(?:\s+(?:AS\s+)?P)?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+LIGNES_CMD(?:\s+(?:AS\s+)?L)?\s+ON\s+(?:(?:PRODUITS|P)\.ID_PRODUIT\s*=\s*(?:LIGNES_CMD|L)\.ID_PRODUIT|(?:LIGNES_CMD|L)\.ID_PRODUIT\s*=\s*(?:PRODUITS|P)\.ID_PRODUIT)\s+WHERE\s+(?:LIGNES_CMD\.|L\.)?(?:ID_PRODUIT|ID_LIGNE)\s+IS\s+NULL\s*;?$/i
+                ],
+                explanation: "LEFT JOIN conserve tous les produits, et WHERE Lignes_Cmd.id_produit IS NULL ne retient que ceux qui n'apparaissent dans aucune ligne de commande."
+            },
+            {
+                id: 20,
+                level: 4,
+                question: "Défi final : affichez le nom de TOUS les élèves (Eleves.nom) et le nom de leur classe (Classes.nom_classe), même ceux sans classe, triés par nom d'élève (ASC).",
+                schema: "Classes(id_classe, nom_classe)\nEleves(id_eleve, nom, #id_classe)",
+                hint: "Combinez LEFT JOIN depuis Eleves vers Classes avec ORDER BY Eleves.nom ASC.",
+                sampleSolution: "SELECT Eleves.nom, Classes.nom_classe\nFROM Eleves\nLEFT JOIN Classes ON Eleves.id_classe = Classes.id_classe\nORDER BY Eleves.nom ASC;",
+                acceptedPatterns: [
+                    /^SELECT\s+(?:ELEVES\.|E\.)?NOM\s*,\s*(?:CLASSES\.|C\.)?NOM_CLASSE\s+FROM\s+ELEVES(?:\s+(?:AS\s+)?E)?\s+LEFT\s+(?:OUTER\s+)?JOIN\s+CLASSES(?:\s+(?:AS\s+)?C)?\s+ON\s+(?:(?:ELEVES|E)\.ID_CLASSE\s*=\s*(?:CLASSES|C)\.ID_CLASSE|(?:CLASSES|C)\.ID_CLASSE\s*=\s*(?:ELEVES|E)\.ID_CLASSE)\s+ORDER\s+BY\s+(?:ELEVES\.|E\.)?NOM(?:\s+ASC)?\s*;?$/i
+                ],
+                explanation: "Vous avez combiné avec succès projection (SELECT), jointure externe (LEFT JOIN ... ON) et tri (ORDER BY) !"
+            }
+        ];
+
+        let trainingMode = 'formation';
+        let currentIndex = 0;
+        let userQueries = new Array(exercisesData.length).fill('');
+        let evaluationResults = new Array(exercisesData.length).fill(null);
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const headerScorePill = document.getElementById('header-score-pill');
+
+        const modeFormationBtn = document.getElementById('mode-formation-btn');
+        const modeExamenBtn = document.getElementById('mode-examen-btn');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const validateBtn = document.getElementById('validate-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        const questionCounter = document.getElementById('question-counter');
+        const levelBadge = document.getElementById('level-badge');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const schemaCode = document.getElementById('schema-code');
+        const sqlInput = document.getElementById('sql-input');
+        const hintBtn = document.getElementById('hint-btn');
+        const hintBox = document.getElementById('hint-box');
+        const validationMsg = document.getElementById('validation-msg');
+        const validationMsgText = document.getElementById('validation-msg-text');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const expectedSolutionCode = document.getElementById('expected-solution-code');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+
+        function setTrainingMode(mode) {
+            trainingMode = mode;
+            [modeFormationBtn, modeExamenBtn].forEach(btn => {
+                const isSelected = btn.dataset.mode === mode;
+                const radioOuter = btn.querySelector('span');
+                const radioDot = btn.querySelector('.mode-dot');
+                const title = btn.querySelector('div > div');
+
+                if (isSelected) {
+                    btn.className = 'mode-option text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition-all cursor-pointer flex items-start gap-3 shadow-sm';
+                    radioOuter.className = 'w-5 h-5 rounded-full border-2 border-indigo-600 flex items-center justify-center mt-0.5 shrink-0 bg-white';
+                    radioDot.className = 'mode-dot w-2.5 h-2.5 rounded-full bg-indigo-600';
+                    title.className = 'text-sm font-bold text-indigo-950';
+                } else {
+                    btn.className = 'mode-option text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 transition-all cursor-pointer flex items-start gap-3';
+                    radioOuter.className = 'w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center mt-0.5 shrink-0 bg-white';
+                    radioDot.className = 'mode-dot w-2.5 h-2.5 rounded-full bg-transparent';
+                    title.className = 'text-sm font-bold text-slate-900';
+                }
+            });
+        }
+
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function highlightSQL(code) {
+            const escaped = escapeHTML(code);
+            const keywords = /\b(SELECT|FROM|WHERE|AND|OR|NOT|DISTINCT|AS|BETWEEN|IN|LIKE|IS|NULL|ORDER BY|ASC|DESC|LIMIT|COUNT|SUM|AVG|MIN|MAX|GROUP BY|HAVING|INNER JOIN|LEFT JOIN|RIGHT JOIN|OUTER JOIN|JOIN|ON)\b/gi;
+            return escaped.replace(keywords, '<span class="text-indigo-300 font-semibold">$1</span>');
+        }
+
+        function normalizeSQL(rawQuery) {
+            return rawQuery
+                .trim()
+                .replace(/[\r\n\t]+/g, ' ')
+                .replace(/"([^"]*)"/g, "'$1'")
+                .replace(/\s*=\s*/g, ' = ')
+                .replace(/\s*,\s*/g, ', ')
+                .replace(/\(\s+/g, '(')
+                .replace(/\s+\)/g, ')')
+                .replace(/\s*;\s*$/g, ';')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+
+        function evaluateQuery(rawQuery, exercise) {
+            if (!rawQuery || !rawQuery.trim()) return false;
+            const normalized = normalizeSQL(rawQuery);
+            return exercise.acceptedPatterns.some(regex => regex.test(normalized));
+        }
+
+        function updateHeaderScore() {
+            if (trainingMode !== 'formation') {
+                headerScorePill.classList.add('hidden');
+                return;
+            }
+            const answeredCount = evaluationResults.filter(r => r !== null).length;
+            const score = evaluationResults.filter(r => r === true).length;
+            headerScorePill.textContent = `Score : ${score} / ${answeredCount}`;
+        }
+
+        function startExercises() {
+            currentIndex = 0;
+            userQueries = new Array(exercisesData.length).fill('');
+            evaluationResults = new Array(exercisesData.length).fill(null);
+
+            startScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            if (trainingMode === 'formation') {
+                headerScorePill.classList.remove('hidden');
+                updateHeaderScore();
+            } else {
+                headerScorePill.classList.add('hidden');
+            }
+
+            renderExercise();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderExercise() {
+            const ex = exercisesData[currentIndex];
+            const lvl = levelsConfig[ex.level];
+            const isEvaluated = trainingMode === 'formation' && evaluationResults[currentIndex] !== null;
+
+            validationMsg.classList.add('hidden');
+            hintBox.classList.add('hidden');
+            hintBox.innerHTML = `<strong>Indice :</strong> <code class="font-mono text-xs bg-white/80 px-1.5 py-0.5 rounded border border-indigo-200">${escapeHTML(ex.hint)}</code>`;
+
+            if (trainingMode === 'examen') {
+                hintBtn.classList.add('hidden');
+            } else {
+                hintBtn.classList.remove('hidden');
+            }
+
+            questionCounter.textContent = `Exercice ${currentIndex + 1} / ${exercisesData.length}`;
+            levelBadge.textContent = lvl.label;
+            levelBadge.className = `px-3 py-1 rounded-full text-xs font-semibold border ${lvl.badgeClass}`;
+            progressBar.style.width = `${((currentIndex + 1) / exercisesData.length) * 100}%`;
+
+            questionText.textContent = `${currentIndex + 1}. ${ex.question}`;
+            schemaCode.innerHTML = highlightSQL(ex.schema);
+
+            sqlInput.value = userQueries[currentIndex];
+            sqlInput.disabled = isEvaluated;
+
+            if (isEvaluated) {
+                sqlInput.classList.add('opacity-85', 'cursor-not-allowed');
+            } else {
+                sqlInput.classList.remove('opacity-85', 'cursor-not-allowed');
+                sqlInput.focus();
+            }
+
+            if (trainingMode === 'formation') {
+                if (isEvaluated) {
+                    const isRight = evaluationResults[currentIndex] === true;
+                    feedbackBox.classList.remove('hidden');
+
+                    if (isRight) {
+                        feedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-sm leading-relaxed space-y-3';
+                        feedbackTitle.className = 'font-bold text-base text-emerald-800';
+                        feedbackTitle.textContent = '✓ Bravo, votre requête SQL est correcte !';
+                    } else {
+                        feedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-xl border border-rose-200 bg-rose-50/80 text-sm leading-relaxed space-y-3';
+                        feedbackTitle.className = 'font-bold text-base text-rose-800';
+                        feedbackTitle.textContent = '✗ Ce n’est pas tout à fait la requête attendue';
+                    }
+
+                    expectedSolutionCode.innerHTML = highlightSQL(ex.sampleSolution);
+                    feedbackExplanation.textContent = ex.explanation;
+
+                    validateBtn.classList.add('hidden');
+                    nextBtn.classList.remove('hidden');
+                    nextBtn.className = 'px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer';
+                    nextBtn.textContent = currentIndex === exercisesData.length - 1 ? 'Voir mon score final ✓' : 'Exercice suivant →';
+                } else {
+                    feedbackBox.classList.add('hidden');
+                    validateBtn.classList.remove('hidden');
+                    nextBtn.classList.add('hidden');
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+                validateBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+
+                if (currentIndex === exercisesData.length - 1) {
+                    nextBtn.className = 'px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer';
+                    nextBtn.textContent = 'Terminer l’examen et corriger ✓';
+                } else {
+                    nextBtn.className = 'px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer';
+                    nextBtn.textContent = 'Suivant →';
+                }
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+        }
+
+        function handleValidate() {
+            const rawText = sqlInput.value;
+            if (!rawText.trim()) {
+                validationMsgText.textContent = "Tapez d'abord votre requête SQL dans la zone noire avant de vérifier.";
+                validationMsg.classList.remove('hidden');
+                sqlInput.focus();
+                return;
+            }
+
+            userQueries[currentIndex] = rawText;
+            evaluationResults[currentIndex] = evaluateQuery(rawText, exercisesData[currentIndex]);
+            updateHeaderScore();
+            renderExercise();
+        }
+
+        function handleNext() {
+            if (trainingMode === 'examen') {
+                const rawText = sqlInput.value;
+                if (!rawText.trim()) {
+                    validationMsgText.textContent = "Veuillez saisir une requête SQL avant de passer à la suite.";
+                    validationMsg.classList.remove('hidden');
+                    sqlInput.focus();
+                    return;
+                }
+                userQueries[currentIndex] = rawText;
+                evaluationResults[currentIndex] = evaluateQuery(rawText, exercisesData[currentIndex]);
+            }
+
+            if (currentIndex < exercisesData.length - 1) {
+                currentIndex++;
+                renderExercise();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function handlePrev() {
+            if (trainingMode === 'examen' && !sqlInput.disabled) {
+                userQueries[currentIndex] = sqlInput.value;
+            }
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderExercise();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function insertKeywordAtCursor(keyword) {
+            if (sqlInput.disabled) return;
+            const start = sqlInput.selectionStart;
+            const end = sqlInput.selectionEnd;
+            const text = sqlInput.value;
+            const before = text.substring(0, start);
+            const after = text.substring(end);
+            const needsLeadingSpace = before.length > 0 && !/\s$/.test(before);
+            const insertion = (needsLeadingSpace ? ' ' : '') + keyword;
+
+            sqlInput.value = before + insertion + after;
+            const newPos = start + insertion.length;
+            sqlInput.setSelectionRange(newPos, newPos);
+            sqlInput.focus();
+            userQueries[currentIndex] = sqlInput.value;
+        }
+
+        function showFinalResults() {
+            quizScreen.classList.add('hidden');
+            headerScorePill.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            exercisesData.forEach((ex, idx) => {
+                if (evaluationResults[idx] === null) {
+                    evaluationResults[idx] = evaluateQuery(userQueries[idx], ex);
+                }
+            });
+
+            const totalScore = evaluationResults.filter(r => r === true).length;
+            const percentage = Math.round((totalScore / exercisesData.length) * 100);
+
+            document.getElementById('final-score').textContent = totalScore;
+            document.getElementById('final-percentage').textContent = `${percentage} % de réussite`;
+
+            const appreciationBox = document.getElementById('appreciation-box');
+            if (totalScore >= 17) {
+                appreciationBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm sm:text-base mb-8";
+                appreciationBox.innerHTML = "<strong>Félicitations !</strong> Vous savez écrire des requêtes SQL avec jointures internes et externes de manière autonome et rigoureuse.";
+            } else if (totalScore >= 13) {
+                appreciationBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm sm:text-base mb-8";
+                appreciationBox.innerHTML = "<strong>Très bon niveau pratique !</strong> La structure des jointures est acquise. Comparez vos requêtes avec le corrigé sur les quelques erreurs restantes.";
+            } else if (totalScore >= 9) {
+                appreciationBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm sm:text-base mb-8";
+                appreciationBox.innerHTML = "<strong>Encouragements !</strong> Vous avez compris la logique, mais attention aux petits détails de syntaxe (clause ON, ordre des mots-clés ou IS NULL).";
+            } else {
+                appreciationBox.className = "max-w-xl mx-auto p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm sm:text-base mb-8";
+                appreciationBox.innerHTML = "<strong>Courage, c'est en pratiquant qu'on progresse !</strong> Relisez chaque requête modèle ci-dessous et refaites l'entraînement en Mode Formation avec les indices.";
+            }
+
+            const breakdownContainer = document.getElementById('level-breakdown');
+            breakdownContainer.innerHTML = '';
+
+            [1, 2, 3, 4].forEach(lvlNum => {
+                const levelItems = exercisesData.filter(ex => ex.level === lvlNum);
+                let lvlScore = 0;
+                exercisesData.forEach((ex, idx) => {
+                    if (ex.level === lvlNum && evaluationResults[idx] === true) {
+                        lvlScore++;
+                    }
+                });
+                const lvlPercent = Math.round((lvlScore / levelItems.length) * 100);
+                const cfg = levelsConfig[lvlNum];
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-2">
+                        <span>${cfg.shortTitle}</span>
+                        <span class="text-slate-600">${lvlScore} / ${levelItems.length}</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div class="${cfg.barColor} h-2 rounded-full" style="width: ${lvlPercent}%"></div>
+                    </div>
+                `;
+                breakdownContainer.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            exercisesData.forEach((ex, idx) => {
+                const isCorrect = evaluationResults[idx] === true;
+                const userSql = userQueries[idx] && userQueries[idx].trim() ? userQueries[idx].trim() : "(Aucune requête saisie)";
+                const cfg = levelsConfig[ex.level];
+
+                const article = document.createElement('article');
+                article.className = `bg-white rounded-2xl border p-5 sm:p-6 shadow-sm ${
+                    isCorrect ? 'border-emerald-200' : 'border-rose-200'
+                }`;
+
+                article.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${
+                                isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                            }">
+                                ${isCorrect ? '✓' : '✗'}
+                            </span>
+                            <span class="text-xs font-bold text-slate-700">Exercice ${idx + 1}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${cfg.badgeClass}">${cfg.shortTitle}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                            isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                        }">
+                            ${isCorrect ? 'Validé' : 'À corriger'}
+                        </span>
+                    </div>
+
+                    <h4 class="font-bold text-slate-900 text-base mb-3">${escapeHTML(ex.question)}</h4>
+
+                    <div class="space-y-3 text-xs sm:text-sm mb-4">
+                        <div>
+                            <p class="font-semibold mb-1 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">Votre requête :</p>
+                            <pre class="p-3 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed ${
+                                isCorrect
+                                    ? 'bg-emerald-950 text-emerald-200 border border-emerald-800'
+                                    : 'bg-rose-950 text-rose-200 border border-rose-800'
+                            }"><code>${escapeHTML(userSql)}</code></pre>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-slate-800 mb-1">Requête attendue :</p>
+                            <pre class="p-3 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 font-mono text-xs overflow-x-auto leading-relaxed"><code>${highlightSQL(ex.sampleSolution)}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-slate-900">Explication :</strong> ${escapeHTML(ex.explanation)}
+                    </div>
+                `;
+
+                reviewList.appendChild(article);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        modeFormationBtn.addEventListener('click', () => setTrainingMode('formation'));
+        modeExamenBtn.addEventListener('click', () => setTrainingMode('examen'));
+        startBtn.addEventListener('click', startExercises);
+        validateBtn.addEventListener('click', handleValidate);
+        nextBtn.addEventListener('click', handleNext);
+        prevBtn.addEventListener('click', handlePrev);
+        restartBtn.addEventListener('click', startExercises);
+
+        hintBtn.addEventListener('click', () => {
+            hintBox.classList.toggle('hidden');
+        });
+
+        sqlInput.addEventListener('input', () => {
+            userQueries[currentIndex] = sqlInput.value;
+            validationMsg.classList.add('hidden');
+        });
+
+        sqlInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                if (trainingMode === 'formation' && evaluationResults[currentIndex] === null) {
+                    handleValidate();
+                } else {
+                    handleNext();
+                }
+            }
+        });
+
+        document.querySelectorAll('.kw-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                insertKeywordAtCursor(btn.dataset.kw);
+            });
+        });
+    </script>
+</body>
+</html>
