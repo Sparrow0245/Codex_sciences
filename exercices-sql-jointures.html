@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercices SQL : Rédiger des Jointures (20 Défis Progressifs)</title>
+    <title>Codex Sciences — Exercices SQL : Rédiger des Jointures (20 Défis Progressifs)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
             }
         }
     </script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -30,19 +31,20 @@
                     SQL&gt;_
                 </div>
                 <div>
+                    <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-400">Codex Sciences</p>
                     <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Ateliers SQL : Écrire ses Jointures</h1>
                     <p class="text-xs text-slate-500">Pratique guidée • Niveau Lycée (Initiation / SES)</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-slate-200 transition-colors">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-cyan-300 hover:bg-slate-800 border border-slate-700 transition-colors">
                     ← Accueil
                 </a>
-                <span id="header-score-pill" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span id="header-score-pill" class="hidden px-3 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
                     Score : 0
                 </span>
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
-                    20 exercices
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-md text-xs font-mono font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                    20_EX
                 </span>
             </div>
         </div>
@@ -129,8 +131,8 @@
             </div>
 
             <div class="text-center">
-                <button id="start-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm transition-all cursor-pointer">
-                    Démarrer les exercices (20 défis)
+                <button id="start-btn" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 font-mono font-semibold rounded-xl shadow-sm transition-all cursor-pointer">
+                    ./launch_lab --exercises=20
                 </button>
             </div>
         </section>
@@ -278,7 +280,7 @@
 
     <footer class="border-t border-slate-200 bg-white mt-12">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-500">
-            Ateliers pratiques SQL : Écriture de jointures — Niveau Lycée (Initiation / SES)
+            Codex Sciences • Écriture de jointures — Niveau Lycée (Initiation / SES)
         </div>
     </footer>
 
