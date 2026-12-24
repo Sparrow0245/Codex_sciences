@@ -460,7 +460,27 @@
                 headerScorePill.textContent = `Score : ${score} / ${answeredCount}`;
             }
 
+
+            function shuffleQuestionsOptions() {
+                for (let qIdx = 0; qIdx < quizData.length; qIdx++) {
+                    const q = quizData[qIdx];
+                    const pairs = q.options.map((text, idx) => ({
+                        text,
+                        isCorrect: idx === q.correctIndex
+                    }));
+                    for (let i = pairs.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        const tmp = pairs[i];
+                        pairs[i] = pairs[j];
+                        pairs[j] = tmp;
+                    }
+                    q.options = pairs.map(p => p.text);
+                    q.correctIndex = pairs.findIndex(p => p.isCorrect);
+                }
+            }
+
             function startQuiz() {
+                shuffleQuestionsOptions();
                 currentQuestionIndex = 0;
                 userAnswers = new Array(quizData.length).fill(null);
                 validatedState = new Array(quizData.length).fill(false);
