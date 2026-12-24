@@ -211,7 +211,7 @@
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        (function () {
             const quizData = [
                 {
                     id: 1,
@@ -701,14 +701,14 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            modeImmediateBtn.addEventListener('click', () => setFeedbackMode('immediate'));
-            modeEndBtn.addEventListener('click', () => setFeedbackMode('end'));
-            startBtn.addEventListener('click', startQuiz);
-            validateBtn.addEventListener('click', handleValidate);
-            nextBtn.addEventListener('click', handleNext);
-            prevBtn.addEventListener('click', handlePrev);
-            restartBtn.addEventListener('click', startQuiz);
-        });
+            modeImmediateBtn?.addEventListener('click', () => setFeedbackMode('immediate'));
+            modeEndBtn?.addEventListener('click', () => setFeedbackMode('end'));
+            startBtn?.addEventListener('click', startQuiz);
+            validateBtn?.addEventListener('click', handleValidate);
+            nextBtn?.addEventListener('click', handleNext);
+            prevBtn?.addEventListener('click', handlePrev);
+            restartBtn?.addEventListener('click', startQuiz);
+        })();
     </script>
 </body>
 </html>
